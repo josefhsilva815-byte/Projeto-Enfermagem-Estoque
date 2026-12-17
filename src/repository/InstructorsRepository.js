@@ -20,7 +20,7 @@ class InstructorsRepository {
 
     // GET
     async listAll() {
-        return await DB('instrutores');
+        return await DB('instrutores').select('id', 'nome', 'email');
     }
     async listAllInOrderAsc() {
         const instrutores = await DB('instrutores');
