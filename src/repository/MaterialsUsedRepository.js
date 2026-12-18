@@ -83,7 +83,7 @@ class MaterialsUsedRepository {
         try {
             const instrutor = await new InstructorsRepository().searchById(instrutor_id);
             if (!instrutor) throw new Error("Instrutor não cadastrado no sistema!");
-            return await DB('materiais_utilizados').where('instrutor_id', '=', id);
+            return await DB('materiais_utilizados').where('instrutor_id', '=', instrutor_id);
         } catch (error) {
             throw new Error(error);
         }
@@ -130,9 +130,9 @@ class MaterialsUsedRepository {
                 instrutor_id: item.instrutor_id,
                 item_id: item.item_id,
                 quantidade: data.quantidade ?? item.quantidade,
-                disciplina: item.disciplina,
+                disciplina: data.disciplina ?? item.disciplina,
                 observacao: data.observacao ?? item.observacao,
-                turma: item.turma,
+                turma: data.turma ?? item.turma,
                 turno: data.turno ?? item.turno
             }
 

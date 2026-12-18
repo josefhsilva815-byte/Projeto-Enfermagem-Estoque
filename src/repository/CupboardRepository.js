@@ -34,7 +34,8 @@ class CupboardRepository {
                 descricao: descricao.trim(),
                 categoria,
                 data_fabricacao: formatDate(data_fabricacao),
-                data_validade: formatDate(data_validade)
+                data_validade: formatDate(data_validade),
+                armario: this.table
             });
 
             return newItem;
@@ -79,7 +80,7 @@ class CupboardRepository {
     async listById(id) {
         try {
             const item = await DB(this.table).where({ id }).first();
-            if (!item) throw new Error('Item não encontrado!');
+            if (!item) throw new Error('Item não encontrado nesse armário!');
             return item;
         } catch (error) {
             throw new Error(error);
@@ -121,7 +122,7 @@ class CupboardRepository {
         try {
             const item = await DB(this.table).where({ id }).first();
             if (!item) throw new Error('Item não encontrado!');
-            if (!Number.isInteger(data.quantidade) || Number(data.quantidade) <= 0) {
+            if (!Number.isInteger(data.quantidade) || Number(data.quantidade) < 0) {
                 throw new Error('Quantidade não pode ser um número menor ou igual a zero!');
             }
 
@@ -134,6 +135,7 @@ class CupboardRepository {
                 categoria: item.categoria,
                 data_fabricacao: item.data_fabricacao,
                 data_validade: formatDate(data.data_validade) ?? item.data_validade,
+                armario: item.armario,
                 updated_at: today()
             }
             return await DB(this.table).where({ id }).update(newItem)
