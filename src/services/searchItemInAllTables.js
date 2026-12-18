@@ -1,4 +1,5 @@
 import DB from "../database/configDB.js";
+import { listAllTables } from "./listAllTables.js";
 /**
  * Buscar item em todas as tabelas
  * @param id Recebe um UUID - xxxx-xxxx-xxxx-xxxx-xxxx
@@ -9,12 +10,10 @@ import DB from "../database/configDB.js";
 
 async function searchItemInAllTables(id = "") {
     try {
-        const cupboardTables = await DB('sqlite_master') // Busca todas as tabela
-            .whereLike('name', 'armario%') // Seleciona só as que tem armario no nome
-            .select('name'); // Pega só o nome da tabela
+        const cupboardTables = await listAllTables()
 
         const tablePromises = cupboardTables.map(table => {
-            return DB(table.name).select("*").where({ id }).first() // Retorna a função de busca em cada tabela com o ID informado
+            return DB(table).select("*").where({ id }).first() // Retorna a função de busca em cada tabela com o ID informado
         });
 
         const itemsLocalized = await Promise.all(tablePromises); // Espera todas as buscas serem finalizadas e retorna o resultado de cada uma 
