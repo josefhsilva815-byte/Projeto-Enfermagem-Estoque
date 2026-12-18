@@ -1,0 +1,943 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_cef7aca5bba8471caf7b9581c5607ec6
+  created: 1793407150916
+  modified: 1793407150916
+  description: ""
+collection:
+  - name: Projeto Enfermagem Estoque
+    meta:
+      id: fld_03582069ea4941fa9cbe01cc409bdbe7
+      created: 1792150781276
+      modified: 1797635162620
+      sortKey: -1792150781276
+      description: ""
+    children:
+      - url: http://localhost:3000/tables
+        name: GET ALL TABLES
+        meta:
+          id: req_09883a21d88243d38bf5fbc8d0d1d0cc
+          created: 1797635165722
+          modified: 1797635968261
+          isPrivate: false
+          description: ""
+          sortKey: -1797635165722
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3000/items
+        name: ALL ITEMS
+        meta:
+          id: req_ae359ac31dae442a89d7a280165154f6
+          created: 1797635965136
+          modified: 1797635985838
+          isPrivate: false
+          description: ""
+          sortKey: -1797635965136
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - name: Instrutores
+        meta:
+          id: fld_00a2af14d5e049b49fdb6c0aadb5a4b1
+          created: 1792150815266
+          modified: 1792150815266
+          sortKey: -1792150815266
+          description: ""
+        children:
+          - url: http://localhost:3000/instructors
+            name: GET ALL INSTRUCTORS
+            meta:
+              id: req_d9bf867ea4004a518dda3e26154dd533
+              created: 1792151027504
+              modified: 1792861774506
+              isPrivate: false
+              description: ""
+              sortKey: -1792151486507.5
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/order/asc
+            name: GET ALL INSTRUCTORS ORDER ASC
+            meta:
+              id: req_d370200657dc4d84a69eb6907289b808
+              created: 1792151186339
+              modified: 1792861781820
+              isPrivate: false
+              description: ""
+              sortKey: -1792151340700
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/order/desc
+            name: GET ALL INSTRUCTORS ORDER DESC
+            meta:
+              id: req_2ab3b964cc964c64b971c9ee0418ced6
+              created: 1792151231805
+              modified: 1792152538463
+              isPrivate: false
+              description: ""
+              sortKey: -1792151231805
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/id/1
+            name: GET INSTRUCTOR BY ID
+            meta:
+              id: req_a3ec7a9d57834988a4ef158bf9f5597b
+              created: 1792151288926
+              modified: 1792861777553
+              isPrivate: false
+              description: ""
+              sortKey: -1792151468051.25
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/name/jos
+            name: GET INSTRUCTOR BY NAME
+            meta:
+              id: req_19ca8490e3054853b9d5d5d6cb29d558
+              created: 1792151341017
+              modified: 1792861779276
+              isPrivate: false
+              description: ""
+              sortKey: -1792151458823.125
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/email/josefhsilva815@gmail.com
+            name: GET INSTRUCTOR BY EMAIL
+            meta:
+              id: req_3dcb04030b8f4be2a35df48dd45d705d
+              created: 1792151449595
+              modified: 1792152346319
+              isPrivate: false
+              description: ""
+              sortKey: -1792151449595
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors
+            name: CREATE INSTRUCTOR
+            meta:
+              id: req_dffde7b77f5f498b96aaaa72bd6cb0b2
+              created: 1792151523420
+              modified: 1792863667559
+              isPrivate: false
+              description: ""
+              sortKey: -1792151129604.5
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"nome":"josé",
+                	"email":"josefhsilva815@gmail.com",
+                	"senha":"kajsidfnasoao93837491"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/update/1
+            name: UPDATE INSTRUCTOR
+            meta:
+              id: req_36094060dd11405098afd22b0f1f0a16
+              created: 1792151667621
+              modified: 1792861768312
+              isPrivate: false
+              description: ""
+              sortKey: -1792151027404
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"nome":"jairo",
+                	"email":"josefhsilva815@gmail.com",
+                	"senha":"kajsidfnasoao93837491"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/instructors/delete/1
+            name: DELETE INSTRUCTOR
+            meta:
+              id: req_aac6db8a59964a5a889fc6771e0150ad
+              created: 1792151722604
+              modified: 1792861771971
+              isPrivate: false
+              description: ""
+              sortKey: -1792151027304
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Armario 1
+        meta:
+          id: fld_2ce06927a7a74c87be0d74e2d353bb19
+          created: 1792150834357
+          modified: 1792498577614
+          sortKey: -1792150902326.5
+          description: ""
+        children:
+          - url: http://localhost:3000/cupboardOne
+            name: CREATE ITEM
+            meta:
+              id: req_cc4c9ab548194ccfbabf50c0b7f1b9d2
+              created: 1792498583874
+              modified: 1792864040879
+              isPrivate: false
+              description: ""
+              sortKey: -1792499116703.5
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"instrutor_id":1,
+                	"nome":"nitrona",
+                	"quantidade":40,
+                	"descricao":"Uso oral e adulto",
+                	"categoria":"material",
+                	"data_fabricacao":"06/2024",
+                	"data_validade":"11/2026"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/delete/1
+            name: DELETE ITEM
+            meta:
+              id: req_7916cf31c09b42f4b1f78de395ae9c15
+              created: 1792499049183
+              modified: 1792499141823
+              isPrivate: false
+              description: ""
+              sortKey: -1792499049183
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/update/1
+            name: UPDATE ITEM
+            meta:
+              id: req_217067938ea94c5e9ab9c7d20910d868
+              created: 1792499079631
+              modified: 1792551869676
+              isPrivate: false
+              description: ""
+              sortKey: -1792499079631
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"quantidade":400,
+                	"descricao":"Uso oral e adulto",
+                	"data_validade":"11/2026"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/instructor/id/3
+            name: GET ITEM BY INSTRUCTOR ID
+            meta:
+              id: req_07cc24ad9c41456f9ab79f62ec8b3229
+              created: 1792499153776
+              modified: 1792551972089
+              isPrivate: false
+              description: ""
+              sortKey: -1792499153776
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/expired
+            name: GET ITEMS EXPIRED
+            meta:
+              id: req_8af4879eeb48478d9e55e1554383c506
+              created: 1792499211310
+              modified: 1792499617610
+              isPrivate: false
+              description: ""
+              sortKey: -1792499211310
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/category/material
+            name: GET ITEMS BY CATEGORY
+            meta:
+              id: req_1362a32d8a274833a80ad85b501bb666
+              created: 1792499214604
+              modified: 1792499539853
+              isPrivate: false
+              description: ""
+              sortKey: -1792499214604
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/name/nitrofuna
+            name: GET ITEMS BY NAME
+            meta:
+              id: req_2b78c432133c46b095fa215dff4df517
+              created: 1792499256530
+              modified: 1792551456474
+              isPrivate: false
+              description: ""
+              sortKey: -1792499256530
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/id/fcbee06c-ca49-41af-bf94-fe1dc052128d
+            name: GET ITEM BY ID
+            meta:
+              id: req_ce0517cb4f3645ecb51c27d1b73bd181
+              created: 1792499258916
+              modified: 1797632341407
+              isPrivate: false
+              description: ""
+              sortKey: -1792499258916
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/amount/asc
+            name: GET ITEMS BY AMOUNT ASC
+            meta:
+              id: req_bbef1d52ab67453cb1f7cbee4c8d3932
+              created: 1792499274678
+              modified: 1792499410383
+              isPrivate: false
+              description: ""
+              sortKey: -1792499274678
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne/amount/desc
+            name: GET ITEMS BY AMOUNT DESC
+            meta:
+              id: req_3015db3316b5465a894b902bc40b2367
+              created: 1792499275188
+              modified: 1792499368101
+              isPrivate: false
+              description: ""
+              sortKey: -1792499275188
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardOne
+            name: GET ALL ITEMS
+            meta:
+              id: req_a737a63f158f49ffa52b2588c9533d79
+              created: 1792499275593
+              modified: 1793407293465
+              isPrivate: false
+              description: ""
+              sortKey: -1792499275593
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Materiais Utilizados
+        meta:
+          id: fld_c2ff5f5688344033a76647fb101be124
+          created: 1792150924983
+          modified: 1792860610774
+          sortKey: -1792150924983
+          description: ""
+        children:
+          - url: http://localhost:3000/materials_used
+            name: CREATE MATERIAL USED
+            meta:
+              id: req_9a36404db1ff4ce6a8aa8980bc3c8e23
+              created: 1792859876852
+              modified: 1797633825687
+              isPrivate: false
+              description: ""
+              sortKey: -1792860246115
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"instrutor_id": 1,
+                	"item_id":"fcbee06c-ca49-41af-bf94-fe1dc052128d",
+                	"quantidade":1,
+                  "disciplina": "Enfermagem",
+                  "observacao": "nada",
+                  "turma":"00012026",
+                  "turno":"noite"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/delete/1
+            name: DELETE MATERIAL
+            meta:
+              id: req_a033b96eea6b45d19890ad646f2dad7d
+              created: 1792859877456
+              modified: 1792860431513
+              isPrivate: false
+              description: ""
+              sortKey: -1792859877456
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/update/1
+            name: UPDATE MATERIAL
+            meta:
+              id: req_f3d6c517ff334b6ba2a879e89f2bf9d8
+              created: 1792859877963
+              modified: 1792860721492
+              isPrivate: false
+              description: ""
+              sortKey: -1792859877963
+            method: PUT
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/between
+            name: GET ITEM USED BETWEEN DATE
+            meta:
+              id: req_48c679ee50414252b615a86844b5b67c
+              created: 1792860614267
+              modified: 1792861136179
+              isPrivate: false
+              description: ""
+              sortKey: -1792860614267
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/class/000012026
+            name: GET ITEM USED BY CLASS
+            meta:
+              id: req_bb000032ec4b4bbc8e166b4b822499c5
+              created: 1792860614599
+              modified: 1792861034700
+              isPrivate: false
+              description: ""
+              sortKey: -1792860614599
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/discipline/enfermagem
+            name: GET ITEM USED BY DISCIPLINE
+            meta:
+              id: req_919cdca5e2374a08b263dd1f3ea75f52
+              created: 1792860614941
+              modified: 1792861006169
+              isPrivate: false
+              description: ""
+              sortKey: -1792860614941
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/shift/manha
+            name: GET ITEM USED BY SHIFT
+            meta:
+              id: req_18cbc99a3f1a4e709e88cad194979bb9
+              created: 1792860615233
+              modified: 1792860974247
+              isPrivate: false
+              description: ""
+              sortKey: -1792860615233
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/instructor_id/1
+            name: GET ITEM USED BY INSTRUCTOR ID
+            meta:
+              id: req_b50e10ff74be4d93a5239dddad5f6b6d
+              created: 1792860615603
+              modified: 1792860881641
+              isPrivate: false
+              description: ""
+              sortKey: -1792860615603
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/item_id/1
+            name: GET ITEM USED BY ITEM ID
+            meta:
+              id: req_97be16073c3c43759a1d52621e2672c4
+              created: 1792860616003
+              modified: 1792860845582
+              isPrivate: false
+              description: ""
+              sortKey: -1792860616003
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used/id/1
+            name: GET ITEM USED BY ID
+            meta:
+              id: req_388837daa7c0477bbd80111303b16745
+              created: 1792860617629
+              modified: 1792860815405
+              isPrivate: false
+              description: ""
+              sortKey: -1792860617629
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/materials_used
+            name: GET ALL ITEMS USED
+            meta:
+              id: req_0c9ef1bd4571496bb0a765bf050f2d42
+              created: 1792860617940
+              modified: 1792860795413
+              isPrivate: false
+              description: ""
+              sortKey: -1792860617940
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Armario 2
+        meta:
+          id: fld_13888cb1da9541bc87eca4626a4e5cca
+          created: 1792578222636
+          modified: 1792578241876
+          sortKey: -1792150890998.25
+          description: ""
+        children:
+          - url: http://localhost:3000/cupboardTwo/update/fcbee06c-ca49-41af-bf94-fe1dc052128d
+            name: UPDATE ITEM
+            meta:
+              id: req_1032549c5b364516b0a203312bd82d46
+              created: 1792578222636
+              modified: 1797632467354
+              isPrivate: false
+              description: ""
+              sortKey: -1792499079631
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"quantidade":300,
+                	"descricao":"Uso oral e adulto",
+                	"data_validade":"12/2026"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo
+            name: CREATE ITEM
+            meta:
+              id: req_2ec6e3aaec8b4b06a8aaa95764d356e3
+              created: 1792578222636
+              modified: 1792863674122
+              isPrivate: false
+              description: ""
+              sortKey: -1792499116703.5
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"instrutor_id":1,
+                	"nome":"ibuprofeno",
+                	"quantidade":50,
+                	"descricao":"Uso adulto",
+                	"categoria":"material",
+                	"data_fabricacao":"08/2024",
+                	"data_validade":"10/2026"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/delete/5d070fb5-d3dc-459d-ada5-9ef7f6c9e4c0
+            name: DELETE ITEM
+            meta:
+              id: req_303ba3c4f858469baa466fecd2c26392
+              created: 1792578222636
+              modified: 1794351642383
+              isPrivate: false
+              description: ""
+              sortKey: -1792499049183
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/category/material
+            name: GET ITEMS BY CATEGORY
+            meta:
+              id: req_33d52f77b6544c1d8d2bea90b2c8e956
+              created: 1792578222636
+              modified: 1792578283322
+              isPrivate: false
+              description: ""
+              sortKey: -1792499214604
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo
+            name: GET ALL ITEMS
+            meta:
+              id: req_572ec879b17b4def9936fd21b7c7fba6
+              created: 1792578222636
+              modified: 1792578256674
+              isPrivate: false
+              description: ""
+              sortKey: -1792499275593
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/name/dipirona
+            name: GET ITEMS BY NAME
+            meta:
+              id: req_896997d38f4242e8a5153c3ec90faaf9
+              created: 1792578222636
+              modified: 1792578995959
+              isPrivate: false
+              description: ""
+              sortKey: -1792499256530
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/instructor/id/1
+            name: GET ITEM BY INSTRUCTOR ID
+            meta:
+              id: req_a8010965fb2749f3bdd03c3ad12b3236
+              created: 1792578222636
+              modified: 1792579016679
+              isPrivate: false
+              description: ""
+              sortKey: -1792499153776
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/amount/asc
+            name: GET ITEMS BY AMOUNT ASC
+            meta:
+              id: req_d312a63aa1e14b2d887365aa00340fe1
+              created: 1792578222636
+              modified: 1792578270011
+              isPrivate: false
+              description: ""
+              sortKey: -1792499274678
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/id/fcbee06c-ca49-41af-bf94-fe1dc052128d
+            name: GET ITEM BY ID
+            meta:
+              id: req_dc995d7f682a41d3b2e9f347a2e4d664
+              created: 1792578222636
+              modified: 1797632328046
+              isPrivate: false
+              description: ""
+              sortKey: -1792499258916
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/expired
+            name: GET ITEMS EXPIRED
+            meta:
+              id: req_efeb84b7bfec442fbe9e96e231c4674d
+              created: 1792578222636
+              modified: 1792578288186
+              isPrivate: false
+              description: ""
+              sortKey: -1792499211310
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/cupboardTwo/amount/desc
+            name: GET ITEMS BY AMOUNT DESC
+            meta:
+              id: req_ff19ba35bf934ecbbd5b3c0cb378be18
+              created: 1792578222636
+              modified: 1792578265841
+              isPrivate: false
+              description: ""
+              sortKey: -1792499275188
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_cbeb3f7b2270469f995896bf38311380
+    created: 1791416598371
+    modified: 1791416598371
+environments:
+  name: Base Environment
+  meta:
+    id: env_6f46087a922a4f3c83d030471525dfc1
+    created: 1791416598349
+    modified: 1791416598349
+    isPrivate: false
