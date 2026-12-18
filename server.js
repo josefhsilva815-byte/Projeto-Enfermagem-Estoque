@@ -1,10 +1,11 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
-import DB from "./src/database/configDB.js";
 import cupboardOneRoutes from "./src/routes/cupboardOneRoutes.js";
 import cupboardTwoRoutes from "./src/routes/cupboardTwoRoutes.js";
 import instructorsRoutes from "./src/routes/instructorsRoutes.js";
 import materialsUsedRoutes from "./src/routes/materialsUsedRoutes.js";
+import { listAllItems } from "./src/services/listAllItems.js";
+import { listAllTables } from "./src/services/listAllTables.js";
 
 /**
  * @type {import('fastify').FastifyInstance} Instância do Fastify
@@ -27,15 +28,23 @@ fastify.register(materialsUsedRoutes);
 
 
 
-// fastify.get("/test/:table", async (req, reply) => {
-//     const { table } = req.params;
-//     try {
-//         const data = await DB(`${table}`);
-//         reply.code(200).send(data)
-//     } catch (error) {
-//         reply.code(400).send({ messsage: "TEST DATABASE", error: error.message })
-//     }
-// })
+fastify.get("/tables", async (req, reply) => {
+    try {
+        const allTables = await listAllTables();
+        reply.code(200).send(allTables);
+    } catch (error) {
+        reply.code(400).send({ messsage: "GET ALL TABLES", error: error.message })
+    }
+})
+
+fastify.get("/items", async (req, reply) => {
+    try {
+        const allItems = await listAllItems();
+        reply.code(200).send(allItems);
+    } catch (error) {
+        reply.code(400).send({ message: "ALL ITEMS", error: error.message })
+    }
+})
 
 
 fastify.listen({ port: 3000, host: "0.0.0.0" }, (err, address) => {
