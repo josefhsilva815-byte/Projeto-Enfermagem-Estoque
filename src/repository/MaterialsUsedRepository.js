@@ -125,7 +125,12 @@ class MaterialsUsedRepository {
             const item = await DB('materiais_utilizados').where({ id }).first();
             console.log(item);
             if (!item) throw new Error('Item não encontrado!');
-            if (data.quantidade && (!Number.isInteger(data.quantidade) || Number(data.quantidade) <= 0)) throw new Error('Quantidade não pode ser menor ou igual a zero!');
+
+            if (data.quantidade) {
+                if (!Number.isInteger(data.quantidade) || Number(data.quantidade) <= 0) throw new Error('Quantidade não pode ser menor ou igual a zero!');
+                const newAmount = Number(data.quantidade) - Number(item.quantidade);
+                await recordUsage(item.item_id, newAmount);
+            }
 
             const newItemUsed = {
                 instrutor_id: item.instrutor_id,
@@ -150,7 +155,7 @@ class MaterialsUsedRepository {
             if (!item) throw new Error('Item não encontrado!');
 
             await recordUsage(item.item_id, -(item.quantidade));
-            
+
             return await DB('materiais_utilizados').where({ id }).delete();
         } catch (error) {
             throw new Error(error);
