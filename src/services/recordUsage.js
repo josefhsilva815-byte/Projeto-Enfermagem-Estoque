@@ -5,12 +5,13 @@ async function recordUsage(id, newAmount) {
     try {
         const { table, item } = await searchItemInAllTables(id);
         if (!table) throw new Error(`Item <${id}> não encontrado!`);
-        if (Number(newAmount) > item.quantidade || Number(newAmount) < 0) {
-            throw new Error("A quantidade não pode ser maior que do estoque e nem negativo!");
+        if (Number(newAmount) > item.quantidade) {
+            throw new Error("A quantidade não pode ser maior que do estoque!");
         }
 
         const cupboardRepository = new CupboardRepository(table);
-        const quantidade = Number(item.quantidade) - Number(newAmount);
+        const quantidade = Number(item.quantidade) - (Number(newAmount));
+        
         return await cupboardRepository.updateItem(item.id, { quantidade });
     } catch (error) {
         console.log({error})

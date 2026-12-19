@@ -148,6 +148,9 @@ class MaterialsUsedRepository {
         try {
             const item = await DB('materiais_utilizados').where({ id }).first();
             if (!item) throw new Error('Item não encontrado!');
+
+            await recordUsage(item.item_id, -(item.quantidade));
+            
             return await DB('materiais_utilizados').where({ id }).delete();
         } catch (error) {
             throw new Error(error);
