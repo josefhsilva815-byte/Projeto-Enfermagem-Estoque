@@ -157,5 +157,3 @@ class CupboardRepository {
 }
 
 export default CupboardRepository;
-
-console.log(Number.isInteger(0), Number.isInteger('a'), Number('a') <= 0)

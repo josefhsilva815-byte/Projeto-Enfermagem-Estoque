@@ -123,8 +123,9 @@ class MaterialsUsedRepository {
     async updateItemUsed(id, data) {
         try {
             const item = await DB('materiais_utilizados').where({ id }).first();
+            console.log(item);
             if (!item) throw new Error('Item não encontrado!');
-            if (!Number.isInteger(data.quantidade) || Number(data.quantidade) <= 0) throw new Error('Quantidade não pode ser menor ou igual a zero!');
+            if (data.quantidade && (!Number.isInteger(data.quantidade) || Number(data.quantidade) <= 0)) throw new Error('Quantidade não pode ser menor ou igual a zero!');
 
             const newItemUsed = {
                 instrutor_id: item.instrutor_id,
